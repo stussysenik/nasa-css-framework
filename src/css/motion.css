@@ -1,0 +1,5 @@
+/* nhb.motion — the experience layer's plain-CSS extension point.
+   The primitives, keyframes, @property registrations and reduced-motion collapse are
+   defined once as data in src/experience.ts (shared verbatim with the UnoCSS preset, so
+   every adapter emits identical CSS). Add hand-authored plain-CSS-only motion rules here;
+   build.ts prepends them inside @layer nhb.motion. */

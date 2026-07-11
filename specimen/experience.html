@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>nhb1430 — experience layer</title>
+    <link rel="stylesheet" href="../dist/index.css" />
+    <style>
+      /* Local demo scaffolding only (the primitives under test are all nhb- classes). */
+      .demo-card {
+        padding: var(--nhb-space-6);
+        border: 1px solid var(--nhb-line);
+        background: var(--nhb-surface);
+      }
+      .snap-track {
+        display: flex;
+        gap: var(--nhb-grid-gutter);
+        overflow-x: auto;
+        padding-bottom: var(--nhb-space-3);
+      }
+      .snap-item {
+        flex: 0 0 60%;
+        min-height: var(--nhb-space-32);
+        display: grid;
+        place-items: center;
+      }
+      .tall {
+        min-height: 90vh;
+        display: grid;
+        place-items: center;
+      }
+    </style>
+  </head>
+  <body class="nhb-safe-y">
+    <main class="nhb-container nhb-flow" style="padding-block: var(--nhb-space-12)">
+      <header class="nhb-flow">
+        <p class="nhb-caption nhb-ink-muted">Experience layer — motion · scroll · native</p>
+        <h1>Compositor-safe by construction</h1>
+        <p class="nhb-measure">
+          Every primitive animates only transform and opacity, collapses under reduced motion, and degrades to static
+          where unsupported.
+        </p>
+      </header>
+
+      <!-- Motion: entrances -->
+      <section class="nhb-grid-3" aria-label="Entrance animations">
+        <div id="enter-fade" class="demo-card nhb-enter-fade"><p class="nhb-heading nhb-medium">enter-fade</p></div>
+        <div id="enter-rise" class="demo-card nhb-enter-rise"><p class="nhb-heading nhb-medium">enter-rise</p></div>
+        <div id="enter-scale" class="demo-card nhb-enter-scale"><p class="nhb-heading nhb-medium">enter-scale</p></div>
+      </section>
+      <section class="nhb-grid-3" aria-label="Exit animations">
+        <div id="exit-fade" class="demo-card nhb-exit-fade"><p class="nhb-caption">exit-fade</p></div>
+        <div id="exit-rise" class="demo-card nhb-exit-rise"><p class="nhb-caption">exit-rise</p></div>
+        <div id="exit-scale" class="demo-card nhb-exit-scale"><p class="nhb-caption">exit-scale</p></div>
+      </section>
+
+      <!-- Motion: transition -->
+      <section>
+        <a id="transition" href="#transition" class="nhb-transition demo-card nhb-touch" style="display: inline-block"
+          >nhb-transition (hover me)</a
+        >
+      </section>
+
+      <!-- Scroll: horizontal snap -->
+      <section class="nhb-flow" aria-label="Scroll snap">
+        <h2 class="nhb-heading nhb-medium">Scroll snap</h2>
+        <div id="snap" class="snap-track nhb-snap-x nhb-overscroll-contain nhb-scroll-smooth">
+          <div class="snap-item nhb-snap-start nhb-bg-ink"><span class="nhb-title nhb-medium">01</span></div>
+          <div class="snap-item nhb-snap-center nhb-bg-accent"><span class="nhb-title nhb-medium">02</span></div>
+          <div class="snap-item nhb-snap-center demo-card"><span class="nhb-title nhb-medium">03</span></div>
+          <div class="snap-item nhb-snap-center nhb-bg-ink"><span class="nhb-title nhb-medium">04</span></div>
+        </div>
+      </section>
+
+      <!-- Native / PWA -->
+      <section class="nhb-grid-2" aria-label="Native feel">
+        <div class="demo-card nhb-safe-x nhb-momentum">
+          <p class="nhb-heading nhb-medium">nhb-momentum · nhb-safe-x</p>
+          <p class="nhb-caption nhb-ink-muted">Overscroll contained; safe-area padding on the inline axis.</p>
+        </div>
+        <div id="standalone" class="demo-card nhb-standalone-hide">
+          <p class="nhb-heading nhb-medium">nhb-standalone-hide</p>
+          <p class="nhb-caption nhb-ink-muted">Hidden when installed as a PWA (display-mode: standalone).</p>
+        </div>
+      </section>
+
+      <!-- Enhanced: scroll-driven reveal -->
+      <section class="tall" aria-label="Scroll-driven reveal">
+        <div id="reveal" class="demo-card nhb-reveal-rise nhb-vt" style="--nhb-vt-name: hero">
+          <p class="nhb-title nhb-medium">nhb-reveal-rise + nhb-vt</p>
+          <p class="nhb-caption nhb-ink-muted">Scroll-driven where supported; visible immediately where not.</p>
+        </div>
+      </section>
+      <section class="tall">
+        <div class="demo-card nhb-reveal"><p class="nhb-heading nhb-medium">nhb-reveal</p></div>
+      </section>
+    </main>
+  </body>
+</html>

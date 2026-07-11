@@ -1,0 +1,81 @@
+@layer nhb.tokens, nhb.base, nhb.utilities, nhb.motion;
+@layer nhb.tokens {
+  :root {
+    /* color — source tier */
+    --nhb-color-red: #E4002B;
+    --nhb-color-gray: #7C796C;
+    --nhb-color-black: #000000;
+    --nhb-color-white: #FFFFFF;
+    --nhb-color-red-tint: color-mix(in oklab, #E4002B 8%, #FFFFFF);
+    /* warm-gray ramp — derived (OKLCH) */
+    --nhb-gray-1: oklch(0.98 0.02 96.3);
+    --nhb-gray-2: oklch(0.891 0.02 96.3);
+    --nhb-gray-3: oklch(0.802 0.02 96.3);
+    --nhb-gray-4: oklch(0.713 0.02 96.3);
+    --nhb-gray-5: oklch(0.624 0.02 96.3);
+    --nhb-gray-6: oklch(0.536 0.02 96.3);
+    --nhb-gray-7: oklch(0.447 0.02 96.3);
+    --nhb-gray-8: oklch(0.358 0.02 96.3);
+    --nhb-gray-9: oklch(0.269 0.02 96.3);
+    --nhb-gray-10: oklch(0.18 0.02 96.3);
+    /* type family — source tier */
+    --nhb-font-sans: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, sans-serif;
+    --nhb-font-sans-alt: Futura, "Century Gothic", ui-sans-serif, sans-serif;
+    --nhb-font-serif: Garamond, "EB Garamond", Georgia, serif;
+    --nhb-font-serif-news: "Times New Roman", Times, serif;
+    /* weight — source tier */
+    --nhb-weight-light: 300;
+    --nhb-weight-regular: 400;
+    --nhb-weight-medium: 500;
+    --nhb-weight-bold: 700;
+    /* fluid type scale + leading — derived */
+    --nhb-text-caption: 0.75rem;
+    --nhb-leading-caption: 1.4;
+    --nhb-text-body: 1rem;
+    --nhb-leading-body: 1.5;
+    --nhb-text-lead: clamp(1.125rem, 1.0761rem + 0.2174vw, 1.25rem);
+    --nhb-leading-lead: 1.45;
+    --nhb-text-heading: clamp(1.25rem, 1.1913rem + 0.2609vw, 1.4rem);
+    --nhb-leading-heading: 1.25;
+    --nhb-text-title: clamp(1.5rem, 1.32rem + 0.8vw, 1.96rem);
+    --nhb-leading-title: 1.1;
+    --nhb-text-display: clamp(2rem, 1.7104rem + 1.287vw, 2.74rem);
+    --nhb-leading-display: 1.1;
+    /* space scale — derived (named by multiplier) */
+    --nhb-space-1: 0.25rem;
+    --nhb-space-2: 0.5rem;
+    --nhb-space-3: 0.75rem;
+    --nhb-space-4: 1rem;
+    --nhb-space-5: 1.25rem;
+    --nhb-space-6: 1.5rem;
+    --nhb-space-8: 2rem;
+    --nhb-space-10: 2.5rem;
+    --nhb-space-12: 3rem;
+    --nhb-space-14: 3.5rem;
+    --nhb-space-16: 4rem;
+    --nhb-space-20: 5rem;
+    --nhb-space-24: 6rem;
+    --nhb-space-32: 8rem;
+    --nhb-space-40: 10rem;
+    --nhb-space-48: 12rem;
+    /* grid + measure — derived */
+    --nhb-grid-gutter: 1.5rem;
+    --nhb-grid-margin: 2rem;
+    --nhb-measure: 65ch;
+    /* motion — derived (experience layer) */
+    --nhb-duration-fast: 120ms;
+    --nhb-duration-base: 200ms;
+    --nhb-duration-slow: 320ms;
+    --nhb-duration-slower: 480ms;
+    --nhb-ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --nhb-ease-in-out: cubic-bezier(0.45, 0, 0.15, 1);
+    --nhb-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --nhb-motion-scale: 1;
+    /* semantic aliases */
+    --nhb-surface: var(--nhb-color-white);
+    --nhb-ink: var(--nhb-color-black);
+    --nhb-ink-muted: var(--nhb-gray-8);
+    --nhb-line: var(--nhb-gray-3);
+    --nhb-accent: var(--nhb-color-red);
+  }
+}

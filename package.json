@@ -1,0 +1,64 @@
+{
+  "name": "nhb1430",
+  "version": "0.1.0",
+  "description": "The 1976 NASA Graphics Standards Manual (NHB 1430.2) as a design-token system — token core, engine adapters (plain CSS, Tailwind v4, UnoCSS), and a GPU-safe experience layer. Not affiliated with or endorsed by NASA.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": ["*.css"],
+  "packageManager": "pnpm@11.5.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "nasa",
+    "design-tokens",
+    "css",
+    "tailwind",
+    "unocss",
+    "design-system"
+  ],
+  "files": [
+    "dist",
+    "tokens",
+    "DESIGN.md",
+    "SKILL.md"
+  ],
+  "exports": {
+    ".": "./dist/index.css",
+    "./tokens": "./tokens/tokens.json",
+    "./tokens.css": "./dist/tokens.css",
+    "./tailwind": "./dist/tailwind.css",
+    "./uno": {
+      "types": "./dist/uno.d.ts",
+      "import": "./dist/uno.js"
+    },
+    "./design": "./DESIGN.md",
+    "./skill": "./SKILL.md"
+  },
+  "scripts": {
+    "build": "node src/build.ts",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "typecheck": "tsc --noEmit",
+    "check": "oxlint && tsc --noEmit",
+    "test": "node --test",
+    "specimen": "playwright test",
+    "prepack": "node src/build.ts"
+  },
+  "peerDependencies": {
+    "unocss": ">=0.60.0"
+  },
+  "peerDependenciesMeta": {
+    "unocss": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.5",
+    "@unocss/core": "^66.0.0",
+    "oxlint": "^1.0.0",
+    "typescript": "^5.8.2",
+    "unocss": "^66.0.0"
+  }
+}

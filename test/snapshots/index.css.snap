@@ -1,0 +1,382 @@
+@layer nhb.tokens, nhb.base, nhb.utilities, nhb.motion;
+@layer nhb.tokens {
+  :root {
+    /* color — source tier */
+    --nhb-color-red: #E4002B;
+    --nhb-color-gray: #7C796C;
+    --nhb-color-black: #000000;
+    --nhb-color-white: #FFFFFF;
+    --nhb-color-red-tint: color-mix(in oklab, #E4002B 8%, #FFFFFF);
+    /* warm-gray ramp — derived (OKLCH) */
+    --nhb-gray-1: oklch(0.98 0.02 96.3);
+    --nhb-gray-2: oklch(0.891 0.02 96.3);
+    --nhb-gray-3: oklch(0.802 0.02 96.3);
+    --nhb-gray-4: oklch(0.713 0.02 96.3);
+    --nhb-gray-5: oklch(0.624 0.02 96.3);
+    --nhb-gray-6: oklch(0.536 0.02 96.3);
+    --nhb-gray-7: oklch(0.447 0.02 96.3);
+    --nhb-gray-8: oklch(0.358 0.02 96.3);
+    --nhb-gray-9: oklch(0.269 0.02 96.3);
+    --nhb-gray-10: oklch(0.18 0.02 96.3);
+    /* type family — source tier */
+    --nhb-font-sans: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, sans-serif;
+    --nhb-font-sans-alt: Futura, "Century Gothic", ui-sans-serif, sans-serif;
+    --nhb-font-serif: Garamond, "EB Garamond", Georgia, serif;
+    --nhb-font-serif-news: "Times New Roman", Times, serif;
+    /* weight — source tier */
+    --nhb-weight-light: 300;
+    --nhb-weight-regular: 400;
+    --nhb-weight-medium: 500;
+    --nhb-weight-bold: 700;
+    /* fluid type scale + leading — derived */
+    --nhb-text-caption: 0.75rem;
+    --nhb-leading-caption: 1.4;
+    --nhb-text-body: 1rem;
+    --nhb-leading-body: 1.5;
+    --nhb-text-lead: clamp(1.125rem, 1.0761rem + 0.2174vw, 1.25rem);
+    --nhb-leading-lead: 1.45;
+    --nhb-text-heading: clamp(1.25rem, 1.1913rem + 0.2609vw, 1.4rem);
+    --nhb-leading-heading: 1.25;
+    --nhb-text-title: clamp(1.5rem, 1.32rem + 0.8vw, 1.96rem);
+    --nhb-leading-title: 1.1;
+    --nhb-text-display: clamp(2rem, 1.7104rem + 1.287vw, 2.74rem);
+    --nhb-leading-display: 1.1;
+    /* space scale — derived (named by multiplier) */
+    --nhb-space-1: 0.25rem;
+    --nhb-space-2: 0.5rem;
+    --nhb-space-3: 0.75rem;
+    --nhb-space-4: 1rem;
+    --nhb-space-5: 1.25rem;
+    --nhb-space-6: 1.5rem;
+    --nhb-space-8: 2rem;
+    --nhb-space-10: 2.5rem;
+    --nhb-space-12: 3rem;
+    --nhb-space-14: 3.5rem;
+    --nhb-space-16: 4rem;
+    --nhb-space-20: 5rem;
+    --nhb-space-24: 6rem;
+    --nhb-space-32: 8rem;
+    --nhb-space-40: 10rem;
+    --nhb-space-48: 12rem;
+    /* grid + measure — derived */
+    --nhb-grid-gutter: 1.5rem;
+    --nhb-grid-margin: 2rem;
+    --nhb-measure: 65ch;
+    /* motion — derived (experience layer) */
+    --nhb-duration-fast: 120ms;
+    --nhb-duration-base: 200ms;
+    --nhb-duration-slow: 320ms;
+    --nhb-duration-slower: 480ms;
+    --nhb-ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --nhb-ease-in-out: cubic-bezier(0.45, 0, 0.15, 1);
+    --nhb-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --nhb-motion-scale: 1;
+    /* semantic aliases */
+    --nhb-surface: var(--nhb-color-white);
+    --nhb-ink: var(--nhb-color-black);
+    --nhb-ink-muted: var(--nhb-gray-8);
+    --nhb-line: var(--nhb-gray-3);
+    --nhb-accent: var(--nhb-color-red);
+  }
+}
+@layer nhb.base {
+/* nhb.base — element defaults from NHB 1430.2, so unstyled semantic HTML is on-system.
+   Flush-left / upper-and-lower case are set here and never overridable by a utility. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  margin: 0;
+  font-family: var(--nhb-font-sans);
+  font-size: var(--nhb-text-body);
+  line-height: var(--nhb-leading-body);
+  font-weight: var(--nhb-weight-regular);
+  color: var(--nhb-ink);
+  background-color: var(--nhb-surface);
+  text-align: left; /* flush left, ragged right (p.5.2) */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 var(--nhb-space-4);
+  font-weight: var(--nhb-weight-medium); /* Helvetica Medium is the identity heading weight (p.1.2) */
+  line-height: var(--nhb-leading-heading);
+  text-wrap: balance;
+  color: var(--nhb-ink);
+}
+
+h1 {
+  font-size: var(--nhb-text-display);
+  line-height: var(--nhb-leading-display);
+}
+h2 {
+  font-size: var(--nhb-text-title);
+  line-height: var(--nhb-leading-title);
+}
+h3 {
+  font-size: var(--nhb-text-heading);
+}
+h4 {
+  font-size: var(--nhb-text-lead);
+  line-height: var(--nhb-leading-lead);
+}
+h5,
+h6 {
+  font-size: var(--nhb-text-body);
+}
+
+p,
+ul,
+ol,
+dl,
+blockquote {
+  margin: 0 0 var(--nhb-space-4);
+  max-inline-size: var(--nhb-measure);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--nhb-ink); /* links: ink text with a red underline accent (§5) */
+  text-decoration: underline;
+  text-decoration-color: var(--nhb-accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.15em;
+}
+a:hover {
+  color: var(--nhb-accent);
+}
+
+strong,
+b {
+  font-weight: var(--nhb-weight-bold);
+}
+
+small {
+  font-size: var(--nhb-text-caption);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--nhb-line);
+  margin: var(--nhb-space-8) 0;
+}
+
+blockquote {
+  padding-left: var(--nhb-space-4);
+  border-left: 2px solid var(--nhb-accent);
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background-color: var(--nhb-color-red-tint);
+  color: var(--nhb-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--nhb-accent);
+  outline-offset: 2px;
+}
+}
+@layer nhb.utilities {
+/* nhb.utilities — grid / type / color / measure.
+   Deliberate absences (enforced by construction): there is no justify utility, no
+   uppercase utility, and no red color ramp. The manual's rules hold because the class
+   that would break them does not exist. */
+
+/* type — size + paired leading */
+.nhb-caption {
+  font-size: var(--nhb-text-caption);
+  line-height: var(--nhb-leading-caption);
+}
+.nhb-body {
+  font-size: var(--nhb-text-body);
+  line-height: var(--nhb-leading-body);
+}
+.nhb-lead {
+  font-size: var(--nhb-text-lead);
+  line-height: var(--nhb-leading-lead);
+}
+.nhb-heading {
+  font-size: var(--nhb-text-heading);
+  line-height: var(--nhb-leading-heading);
+  font-weight: var(--nhb-weight-medium);
+}
+.nhb-title {
+  font-size: var(--nhb-text-title);
+  line-height: var(--nhb-leading-title);
+  font-weight: var(--nhb-weight-medium);
+}
+.nhb-display {
+  font-size: var(--nhb-text-display);
+  line-height: var(--nhb-leading-display);
+  font-weight: var(--nhb-weight-medium);
+}
+
+/* family + weight */
+.nhb-sans {
+  font-family: var(--nhb-font-sans);
+}
+.nhb-sans-alt {
+  font-family: var(--nhb-font-sans-alt);
+}
+.nhb-serif {
+  font-family: var(--nhb-font-serif);
+}
+.nhb-serif-news {
+  font-family: var(--nhb-font-serif-news);
+}
+.nhb-light {
+  font-weight: var(--nhb-weight-light);
+}
+.nhb-regular {
+  font-weight: var(--nhb-weight-regular);
+}
+.nhb-medium {
+  font-weight: var(--nhb-weight-medium);
+}
+.nhb-bold {
+  font-weight: var(--nhb-weight-bold);
+}
+
+/* color — foreground */
+.nhb-ink {
+  color: var(--nhb-ink);
+}
+.nhb-ink-muted {
+  color: var(--nhb-ink-muted);
+}
+.nhb-accent {
+  color: var(--nhb-accent);
+}
+
+/* color — ground. On ink or accent grounds, content is white (color rules 2 & 3, by construction) */
+.nhb-surface {
+  background-color: var(--nhb-surface);
+  color: var(--nhb-ink);
+}
+.nhb-bg-ink {
+  background-color: var(--nhb-ink);
+  color: var(--nhb-color-white);
+}
+.nhb-bg-accent {
+  background-color: var(--nhb-accent);
+  color: var(--nhb-color-white);
+}
+
+/* measure + grid + container */
+.nhb-measure {
+  max-inline-size: var(--nhb-measure);
+}
+.nhb-container {
+  margin-inline: auto;
+  padding-inline: var(--nhb-grid-margin);
+  max-inline-size: 80rem;
+}
+.nhb-grid-1,
+.nhb-grid-2,
+.nhb-grid-3,
+.nhb-grid-4 {
+  display: grid;
+  gap: var(--nhb-grid-gutter);
+}
+.nhb-grid-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+.nhb-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.nhb-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nhb-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* vertical rhythm on the space module */
+.nhb-flow > * + * {
+  margin-block-start: var(--nhb-space-4);
+}
+}
+@layer nhb.motion {
+@property --nhb-motion-scale { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --nhb-enter-distance { syntax: "<length>"; inherits: false; initial-value: 0.75rem; }
+
+@keyframes nhb-enter-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nhb-enter-rise { from { opacity: 0; transform: translateY(var(--nhb-enter-distance, 0.75rem)); } to { opacity: 1; transform: none; } }
+@keyframes nhb-enter-scale { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes nhb-exit-fade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes nhb-exit-rise { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(var(--nhb-enter-distance, 0.75rem)); } }
+@keyframes nhb-exit-scale { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.96); } }
+
+.nhb-transition { transition-property: transform, opacity; transition-timing-function: var(--nhb-ease-out); transition-duration: calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)); }
+.nhb-enter-fade { animation: nhb-enter-fade calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)) var(--nhb-ease-out) both; }
+.nhb-enter-rise { animation: nhb-enter-rise calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)) var(--nhb-ease-out) both; }
+.nhb-enter-scale { animation: nhb-enter-scale calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)) var(--nhb-ease-out) both; }
+.nhb-exit-fade { animation: nhb-exit-fade calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)) var(--nhb-ease-exit) both; }
+.nhb-exit-rise { animation: nhb-exit-rise calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)) var(--nhb-ease-exit) both; }
+.nhb-exit-scale { animation: nhb-exit-scale calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)) var(--nhb-ease-exit) both; }
+.nhb-snap-x { scroll-snap-type: x mandatory; }
+.nhb-snap-y { scroll-snap-type: y mandatory; }
+.nhb-snap-start { scroll-snap-align: start; }
+.nhb-snap-center { scroll-snap-align: center; }
+.nhb-overscroll-contain { overscroll-behavior: contain; }
+.nhb-scroll-smooth { scroll-behavior: smooth; }
+.nhb-safe-t { padding-top: max(var(--nhb-pad-t, 0px), env(safe-area-inset-top, 0px)); }
+.nhb-safe-r { padding-right: max(var(--nhb-pad-r, 0px), env(safe-area-inset-right, 0px)); }
+.nhb-safe-b { padding-bottom: max(var(--nhb-pad-b, 0px), env(safe-area-inset-bottom, 0px)); }
+.nhb-safe-l { padding-left: max(var(--nhb-pad-l, 0px), env(safe-area-inset-left, 0px)); }
+.nhb-safe-x { padding-left: max(var(--nhb-pad-l, 0px), env(safe-area-inset-left, 0px)); padding-right: max(var(--nhb-pad-r, 0px), env(safe-area-inset-right, 0px)); }
+.nhb-safe-y { padding-top: max(var(--nhb-pad-t, 0px), env(safe-area-inset-top, 0px)); padding-bottom: max(var(--nhb-pad-b, 0px), env(safe-area-inset-bottom, 0px)); }
+.nhb-touch { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+.nhb-momentum { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@media (display-mode: standalone) {
+  .nhb-standalone-hide { display: none; }
+}
+@supports (animation-timeline: view()) {
+  .nhb-reveal { animation: nhb-enter-fade linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+@supports (animation-timeline: view()) {
+  .nhb-reveal-rise { animation: nhb-enter-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+@supports (view-transition-name: none) {
+  .nhb-vt { view-transition-name: var(--nhb-vt-name); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --nhb-motion-scale: 0.01; }
+  .nhb-scroll-smooth { scroll-behavior: auto; }
+  .nhb-reveal, .nhb-reveal-rise { animation: none; }
+}
+}

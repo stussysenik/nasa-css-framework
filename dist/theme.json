@@ -1,0 +1,85 @@
+{
+  "colors": {
+    "red": "#E4002B",
+    "gray": "#7C796C",
+    "black": "#000000",
+    "white": "#FFFFFF",
+    "red-tint": "color-mix(in oklab, #E4002B 8%, #FFFFFF)",
+    "gray-1": "oklch(0.98 0.02 96.3)",
+    "gray-2": "oklch(0.891 0.02 96.3)",
+    "gray-3": "oklch(0.802 0.02 96.3)",
+    "gray-4": "oklch(0.713 0.02 96.3)",
+    "gray-5": "oklch(0.624 0.02 96.3)",
+    "gray-6": "oklch(0.536 0.02 96.3)",
+    "gray-7": "oklch(0.447 0.02 96.3)",
+    "gray-8": "oklch(0.358 0.02 96.3)",
+    "gray-9": "oklch(0.269 0.02 96.3)",
+    "gray-10": "oklch(0.18 0.02 96.3)"
+  },
+  "fontFamily": {
+    "sans": "\"Helvetica Neue\", Helvetica, Arial, ui-sans-serif, sans-serif",
+    "sans-alt": "Futura, \"Century Gothic\", ui-sans-serif, sans-serif",
+    "serif": "Garamond, \"EB Garamond\", Georgia, serif",
+    "serif-news": "\"Times New Roman\", Times, serif"
+  },
+  "fontSize": {
+    "caption": [
+      "0.75rem",
+      "1.4"
+    ],
+    "body": [
+      "1rem",
+      "1.5"
+    ],
+    "lead": [
+      "clamp(1.125rem, 1.0761rem + 0.2174vw, 1.25rem)",
+      "1.45"
+    ],
+    "heading": [
+      "clamp(1.25rem, 1.1913rem + 0.2609vw, 1.4rem)",
+      "1.25"
+    ],
+    "title": [
+      "clamp(1.5rem, 1.32rem + 0.8vw, 1.96rem)",
+      "1.1"
+    ],
+    "display": [
+      "clamp(2rem, 1.7104rem + 1.287vw, 2.74rem)",
+      "1.1"
+    ]
+  },
+  "spacing": {
+    "1": "0.25rem",
+    "2": "0.5rem",
+    "3": "0.75rem",
+    "4": "1rem",
+    "5": "1.25rem",
+    "6": "1.5rem",
+    "8": "2rem",
+    "10": "2.5rem",
+    "12": "3rem",
+    "14": "3.5rem",
+    "16": "4rem",
+    "20": "5rem",
+    "24": "6rem",
+    "32": "8rem",
+    "40": "10rem",
+    "48": "12rem"
+  },
+  "easing": {
+    "out": "cubic-bezier(0.2, 0, 0, 1)",
+    "in-out": "cubic-bezier(0.45, 0, 0.15, 1)",
+    "exit": "cubic-bezier(0.4, 0, 1, 1)"
+  },
+  "duration": {
+    "fast": "120ms",
+    "base": "200ms",
+    "slow": "320ms",
+    "slower": "480ms"
+  },
+  "grid": {
+    "gutter": "1.5rem",
+    "margin": "2rem"
+  },
+  "measure": "65ch"
+}

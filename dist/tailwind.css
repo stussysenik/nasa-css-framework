@@ -1,0 +1,70 @@
+/* nhb1430 — Tailwind v4 adapter. `@import "tailwindcss"; @import "nhb1430/tailwind";` */
+@theme {
+  --color-red: #E4002B;
+  --color-gray: #7C796C;
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+  --color-red-tint: color-mix(in oklab, #E4002B 8%, #FFFFFF);
+  --color-gray-1: oklch(0.98 0.02 96.3);
+  --color-gray-2: oklch(0.891 0.02 96.3);
+  --color-gray-3: oklch(0.802 0.02 96.3);
+  --color-gray-4: oklch(0.713 0.02 96.3);
+  --color-gray-5: oklch(0.624 0.02 96.3);
+  --color-gray-6: oklch(0.536 0.02 96.3);
+  --color-gray-7: oklch(0.447 0.02 96.3);
+  --color-gray-8: oklch(0.358 0.02 96.3);
+  --color-gray-9: oklch(0.269 0.02 96.3);
+  --color-gray-10: oklch(0.18 0.02 96.3);
+  --font-sans: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, sans-serif;
+  --font-sans-alt: Futura, "Century Gothic", ui-sans-serif, sans-serif;
+  --font-serif: Garamond, "EB Garamond", Georgia, serif;
+  --font-serif-news: "Times New Roman", Times, serif;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-lead: clamp(1.125rem, 1.0761rem + 0.2174vw, 1.25rem);
+  --text-lead--line-height: 1.45;
+  --text-heading: clamp(1.25rem, 1.1913rem + 0.2609vw, 1.4rem);
+  --text-heading--line-height: 1.25;
+  --text-title: clamp(1.5rem, 1.32rem + 0.8vw, 1.96rem);
+  --text-title--line-height: 1.1;
+  --text-display: clamp(2rem, 1.7104rem + 1.287vw, 2.74rem);
+  --text-display--line-height: 1.1;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-14: 3.5rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+  --spacing-32: 8rem;
+  --spacing-40: 10rem;
+  --spacing-48: 12rem;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.15, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --duration-slower: 480ms;
+  --animate-enter-fade: nhb-enter-fade calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)) var(--nhb-ease-out) both;
+  --animate-enter-rise: nhb-enter-rise calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)) var(--nhb-ease-out) both;
+  --animate-enter-scale: nhb-enter-scale calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)) var(--nhb-ease-out) both;
+  --animate-exit-fade: nhb-exit-fade calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)) var(--nhb-ease-exit) both;
+  --animate-exit-rise: nhb-exit-rise calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)) var(--nhb-ease-exit) both;
+  --animate-exit-scale: nhb-exit-scale calc(var(--nhb-duration-base) * var(--nhb-motion-scale, 1)) var(--nhb-ease-exit) both;
+}
+
+@keyframes nhb-enter-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nhb-enter-rise { from { opacity: 0; transform: translateY(var(--nhb-enter-distance, 0.75rem)); } to { opacity: 1; transform: none; } }
+@keyframes nhb-enter-scale { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes nhb-exit-fade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes nhb-exit-rise { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(var(--nhb-enter-distance, 0.75rem)); } }
+@keyframes nhb-exit-scale { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.96); } }

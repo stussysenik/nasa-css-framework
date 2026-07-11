@@ -1,0 +1,118 @@
+/* nhb.utilities — grid / type / color / measure.
+   Deliberate absences (enforced by construction): there is no justify utility, no
+   uppercase utility, and no red color ramp. The manual's rules hold because the class
+   that would break them does not exist. */
+
+/* type — size + paired leading */
+.nhb-caption {
+  font-size: var(--nhb-text-caption);
+  line-height: var(--nhb-leading-caption);
+}
+.nhb-body {
+  font-size: var(--nhb-text-body);
+  line-height: var(--nhb-leading-body);
+}
+.nhb-lead {
+  font-size: var(--nhb-text-lead);
+  line-height: var(--nhb-leading-lead);
+}
+.nhb-heading {
+  font-size: var(--nhb-text-heading);
+  line-height: var(--nhb-leading-heading);
+  font-weight: var(--nhb-weight-medium);
+}
+.nhb-title {
+  font-size: var(--nhb-text-title);
+  line-height: var(--nhb-leading-title);
+  font-weight: var(--nhb-weight-medium);
+}
+.nhb-display {
+  font-size: var(--nhb-text-display);
+  line-height: var(--nhb-leading-display);
+  font-weight: var(--nhb-weight-medium);
+}
+
+/* family + weight */
+.nhb-sans {
+  font-family: var(--nhb-font-sans);
+}
+.nhb-sans-alt {
+  font-family: var(--nhb-font-sans-alt);
+}
+.nhb-serif {
+  font-family: var(--nhb-font-serif);
+}
+.nhb-serif-news {
+  font-family: var(--nhb-font-serif-news);
+}
+.nhb-light {
+  font-weight: var(--nhb-weight-light);
+}
+.nhb-regular {
+  font-weight: var(--nhb-weight-regular);
+}
+.nhb-medium {
+  font-weight: var(--nhb-weight-medium);
+}
+.nhb-bold {
+  font-weight: var(--nhb-weight-bold);
+}
+
+/* color — foreground */
+.nhb-ink {
+  color: var(--nhb-ink);
+}
+.nhb-ink-muted {
+  color: var(--nhb-ink-muted);
+}
+.nhb-accent {
+  color: var(--nhb-accent);
+}
+
+/* color — ground. On ink or accent grounds, content is white (color rules 2 & 3, by construction) */
+.nhb-surface {
+  background-color: var(--nhb-surface);
+  color: var(--nhb-ink);
+}
+.nhb-bg-ink {
+  background-color: var(--nhb-ink);
+  color: var(--nhb-color-white);
+}
+.nhb-bg-accent {
+  background-color: var(--nhb-accent);
+  color: var(--nhb-color-white);
+}
+
+/* measure + grid + container */
+.nhb-measure {
+  max-inline-size: var(--nhb-measure);
+}
+.nhb-container {
+  margin-inline: auto;
+  padding-inline: var(--nhb-grid-margin);
+  max-inline-size: 80rem;
+}
+.nhb-grid-1,
+.nhb-grid-2,
+.nhb-grid-3,
+.nhb-grid-4 {
+  display: grid;
+  gap: var(--nhb-grid-gutter);
+}
+.nhb-grid-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+.nhb-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.nhb-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nhb-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* vertical rhythm on the space module */
+.nhb-flow > * + * {
+  margin-block-start: var(--nhb-space-4);
+}
